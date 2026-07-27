@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Management System</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; padding: 40px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
+        th { background: #4a90e2; color: white; }
+        a.button { display: inline-block; padding: 6px 12px; margin-right: 5px; border-radius: 5px; text-decoration: none; color: white; font-size: 13px; }
+        .edit { background: #f0ad4e; }
+        .delete { background: #d9534f; }
+        .add-link { display: inline-block; margin-top: 15px; padding: 10px 18px; background: #5cb85c; color: white; border-radius: 6px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Employee Management System</h1>
+        <a class="add-link" href="/employees/add">+ Add Employee</a>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Role</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+            <tr th:each="emp : ${employees}">
+                <td th:text="${emp.id}"></td>
+                <td th:text="${emp.firstName}"></td>
+                <td th:text="${emp.lastName}"></td>
+                <td th:text="${emp.email}"></td>
+                <td th:text="${emp.department}"></td>
+                <td th:text="${emp.role}"></td>
+                <td th:text="${emp.salary}"></td>
+                <td>
+                    <a class="button edit" th:href="@{/employees/edit/{id}(id=${emp.id})}">Edit</a>
+                    <a class="button delete" th:href="@{/employees/delete/{id}(id=${emp.id})}"
+                       onclick="return confirm('Delete this employee?');">Delete</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
